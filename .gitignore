@@ -1,0 +1,74 @@
+# CTAN build
+/build/
+*.zip
+
+# build
+*/*/.venv/
+**/.mcp_tmp/
+
+# test
+*/test.*
+test_example/
+temp_verify/
+
+# AI related
+/progress/
+.antigravity
+.claudeignore
+.clauderules
+.agent/
+todo.md
+backlog.md
+.cursorrules
+ai_must_read/ONGOING.md
+settings.json
+mcp.json
+last_conversation.md
+
+# Miscellaneous
+*.class
+*.lock
+*.log
+*.pyc
+*.swp
+.buildlog/
+.history
+.editorconfig
+
+.idea
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.idx
+*.ilg
+*.ind
+*.lof
+*.lot
+*.out
+*.synctex.gz
+*.toc
+*.xdy
+*.glo
+*.gls
+*.glg
+*.acn
+*.acr
+*.alg
+*.bcf
+*.run.xml
+*.figlist
+*.makefile
+*.figlist
+*.auxlock
+
+# Converter validation artifacts
+全书复刻/**/tex/*-layout.json
+全书复刻/**/tex/*-digital.pdf
+全书复刻/**/tex/*-digital-layout.json
+全书复刻/**/tex/layout_comparison_report.json
+全书复刻/**/tex/排版一致性比较报告.md
+全书复刻/**/tex/*.pdf

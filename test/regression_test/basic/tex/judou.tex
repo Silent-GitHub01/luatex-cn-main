@@ -1,0 +1,54 @@
+\documentclass{ltc-guji}
+
+\usepackage{enumitem}
+\usepackage{tikz}
+\setmainfont{TW-Kai}
+\关闭分页
+\开启句读模式
+
+\begin{document}
+\begin{正文}
+
+% Test judou mode with basic punctuation
+句读模式
+
+天地玄黄，宇宙洪荒。日月盈昃，辰宿列张。\夹注{一二三四五，天地玄黄，宇宙洪荒。日月盈昃，辰宿列张。}
+
+\文本框[font-size=12pt]{天地玄黄，宇宙洪荒。日月盈昃，辰宿列张。}
+
+\文本框[font-size=30pt]{天地玄黄，宇宙洪荒。日月盈昃，辰宿列张。}
+
+现代文：他说："一二三。"
+
+% Test expanded punctuation set
+句读模式扩展标点测试
+
+子曰：「学而时习之，不亦说乎？有朋自远方来，不亦乐乎！」
+
+省略号：文章开头……中间部分…结尾部分。
+
+破折号：注释内容——重要说明——继续文字。
+
+间隔号：名词·解释·说明、列举项目、其他内容。
+
+波浪符号：表示范围～如此这般。
+
+% Test: sidenote with independent punct-mode (#84)
+% 全局是句读模式，但侧批单独使用正常标点
+正文句读\侧批[标点模式=normal]{侧批正常标点，测试。}继续句读
+
+% Test: sidenoteSetup persistent override
+\侧批设置{标点模式=normal}
+设置后\侧批{持久正常标点，验证。}继续句读模式
+
+% Test: TextBox with independent punct-mode (#84)
+\文本框[font-size=12pt, 标点模式=normal]{文本框正常标点，测试。}
+
+% Test: 眉批 with independent punct-mode (#84)
+\眉批[标点模式=normal]{眉批正常标点，测试。}
+
+句读正文继续
+
+
+\end{正文}
+\end{document}

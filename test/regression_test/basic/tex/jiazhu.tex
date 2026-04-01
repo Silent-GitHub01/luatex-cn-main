@@ -1,0 +1,96 @@
+\documentclass{ltc-guji}
+
+\usepackage{enumitem}
+\usepackage{tikz}
+\setmainfont{TW-Kai}
+\关闭分页
+\无标点模式
+
+\jiazhuSetup{
+    align = outward,
+    font = FandolSong,
+    font-color = {0, 0, 0},
+}
+
+\夹注捷径
+
+\title{欽定四庫全書}
+\chapter{\夹注{史記卷一}}
+\出版商{出版商}
+
+\begin{document}
+\begin{正文}
+一二三\夹注{六七八九十}四五
+
+\begin{段落}[indent=2]
+一二三四五六七八九\夹注{很长很长夹注应该自动换列到下一列并且保持缩进}十
+\end{段落}
+
+一二三\单行夹注[left]{甲乙丙丁}四五
+
+一二三\单行夹注{甲乙丙丁}四五
+
+一二三\夹注[font-color=blue, font-size=14pt]{蓝色小字夹注}四五
+
+一二三\夹注[font=TW-Kai, font-color=red]{宋体红色夹注}四五
+
+标点\夹注{标点，测试。}测试。”\夹注[font=TW-Kai]{标点，测试。}四五
+
+一二三四五六七八九十一测试最后一个字夹注\夹注{甲乙丙丁}
+
+一二三\夹注[align=inward, font-size=14pt]{向内对齐的夹注}四五
+
+一二三\夹注[align=outward, font-size=14pt]{向外对齐的夹注}四五
+
+一二三\夹注[align=center, font-size=14pt]{居中对齐的夹注}四五
+
+一二三\夹注[align=left, font-size=14pt]{左对齐的夹注}四五
+
+一二三\夹注[align=right, font-size=14pt]{右对齐的夹注}四五
+
+% 长夹注 测试跨页的颜色 
+末尾文字\夹注[font-color=red]{这是一个很长很长的红色夹注它应该从第一页的末尾开始一直延续到第二页的开头并且在第二页上仍然应该保持红色而不是变成黑色这是测试跨页颜色保持的关键测试用例}继续正文
+
+
+% 长夹注 不自动平衡 
+一二三四五六七八九一二三四五六七八九\夹注[auto-balance=false]{夹注应该自动换列到下一列并且不自动平衡}后续文字
+
+% 不自动平衡夹注 连续排列
+\夹注[auto-balance=false]{第一列夹注小字}\夹注[auto-balance=false]{连续夹注小字}
+
+\begin{段落}[indent=2]\夹注[auto-balance=false]{第二列夹注小字一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十}\end{段落}
+
+% Test case for \平抬 command in \夹注
+\begin{段落}[indent=2]
+\夹注[auto-balance=false]{正常缩进两格的内容。正常缩进两格的内容。\平抬 御定易经通注（平抬后顶格显示）
+继续缩进两格的内容。继续缩进两格的内容。}
+\end{段落}
+
+\begin{段落}[indent=2]
+\夹注[auto-balance=false]{正常缩进两格的内容。正常缩进两格的内容。\相对抬头[1] 御定易经通注（相对抬头提一格显示）继续缩进两格的内容。继续缩进两格的内容。继续缩进两格的内容。继续缩进两格的内容。}
+\end{段落}
+
+下一段正文
+
+% Style 在夹注外部包裹测试
+\Style[font-color=red]{红色区域\夹注{夹注在红色样式内}继续红色}正常文字
+
+% Style 在夹注内部使用
+一二三\夹注{普通\Style[font-color=blue]{蓝色}普通}四五
+
+\begin{段落}[indent=2]
+\夹注[auto-balance=false]{
+    \样式[grid-height=30pt,font-size=17pt]{文字进行填充}\\
+    \样式[grid-height=15pt,font-size=15pt]{文字进行压缩一二三四五六七一二三四五六七一二三四五}
+}
+\end{段落}
+
+% 夹注捷径测试 (issue #76)
+甲乙丙【捷径夹注测试】丁戊己
+
+甲【注一】乙【注二】丙
+
+嵌套括号【外层【内层】外层】文字
+
+\end{正文}
+\end{document}
